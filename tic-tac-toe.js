@@ -64,3 +64,29 @@ squares.forEach((el, idx) => {
     });
   }
   if (newGameBtn) newGameBtn.addEventListener('click', reset);
+
+
+  function handleClick(idx, el) {
+    if (!gameActive || state[idx]) return;
+  
+    state[idx] = currentPlayer;
+    el.textContent = currentPlayer;
+    el.classList.add(currentPlayer);
+  
+    const winner = checkWinner();
+    if (winner) {
+      status.textContent = `Congratulations! ${winner} is the Winner!`;
+      status.classList.add('you-won');
+      gameActive = false;
+      return;
+    }
+  
+    if (state.every(Boolean)) {
+      status.textContent = 'Draw! Click New Game to play again.';
+      status.classList.remove('you-won');
+      gameActive = false;
+      return;
+    }
+  
+    currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+  }
