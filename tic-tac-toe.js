@@ -20,3 +20,30 @@ squares.forEach((el, idx) => {
       el.classList.remove('hover');
     });
   });
+
+  const status = document.getElementById('status');
+  const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  let gameActive = true;
+  
+  function checkWinner() {
+    for (const [a,b,c] of wins) {
+      if (state[a] && state[a] === state[b] && state[b] === state[c]) return state[a];
+    }
+    return null;
+  }
+  
+  function handleClick(idx, el) {
+    if (!gameActive || state[idx]) return;
+    state[idx] = currentPlayer;
+    el.textContent = currentPlayer;
+    el.classList.add(currentPlayer);
+  
+    const winner = checkWinner();
+    if (winner) {
+      status.textContent = `Congratulations! ${winner} is the Winner!`;
+      status.classList.add('you-won');
+      gameActive = false;
+      return;
+    }
+    currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+  }
