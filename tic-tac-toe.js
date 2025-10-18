@@ -1,0 +1,1 @@
+squares.forEach(sq => sq.classList.add('square'));
