@@ -11,3 +11,12 @@ function handleClick(idx, el) {
   currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
 }
 squares.forEach((el, idx) => el.addEventListener('click', () => handleClick(idx, el)));
+
+squares.forEach((el, idx) => {
+    el.addEventListener('mouseover', () => {
+      if (!state[idx]) el.classList.add('hover');
+    });
+    el.addEventListener('mouseout', () => {
+      el.classList.remove('hover');
+    });
+  });
