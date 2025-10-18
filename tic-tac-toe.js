@@ -47,3 +47,20 @@ squares.forEach((el, idx) => {
     }
     currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
   }
+
+
+  const newGameBtn = document.querySelector('.btn') || document.querySelector('button');
+  const initialStatusText = status.textContent;
+  
+  function reset() {
+    state = Array(9).fill(null);
+    currentPlayer = 'X';
+    gameActive = true;
+    status.textContent = initialStatusText;
+    status.classList.remove('you-won');
+    squares.forEach(el => {
+      el.textContent = '';
+      el.classList.remove('X','O','hover');
+    });
+  }
+  if (newGameBtn) newGameBtn.addEventListener('click', reset);
